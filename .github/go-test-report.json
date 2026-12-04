@@ -8,8 +8,8 @@
   },
   "coverage": {
     "covered_statements": 1565,
-    "total_statements": 3263,
-    "percentage": 47.96,
+    "total_statements": 3265,
+    "percentage": 47.93,
     "threshold": 30
   },
   "packages": [
@@ -32,7 +32,7 @@
       "status": "pass",
       "tests": 52,
       "failed": 0,
-      "coverage": 40.01
+      "coverage": 39.97
     },
     {
       "name": "internal/composegen",

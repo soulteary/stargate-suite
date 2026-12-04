@@ -22,32 +22,18 @@
 
 ### gocyclo
 
-- `cmd/suite/cmd_serve.go`
-  - Line 997: cyclomatic complexity 49 for function cmdServe
-  - Line 340: cyclomatic complexity 35 for function loadPageData
-  - Line 526: cyclomatic complexity 32 for function handleWizardStepPost
-  - Line 722: cyclomatic complexity 23 for function handleGeneratePost
-  - Line 193: cyclomatic complexity 16 for function suggestScene
-- `internal/contract/manifest.go`
-  - Line 137: cyclomatic complexity 26 for function validateManifest
-- `internal/composegen/totp_compatibility_test.go`
-  - Line 11: cyclomatic complexity 25 for function TestGeneratedTotpUsesHeraldProxy
-- `cmd/suite/manifest.go`
-  - Line 61: cyclomatic complexity 20 for function applyManifestToPage
-- `cmd/suite/web_ui_test.go`
-  - Line 13: cyclomatic complexity 19 for function TestWebUIImageDefaultsComeFromManifest
-- `cmd/suite/cmd_validate.go`
-  - Line 24: cyclomatic complexity 34 for function cmdValidate
-- `internal/composegen/security.go`
-  - Line 57: cyclomatic complexity 23 for function applyNetworkSegmentation
-- `cmd/suite/profile_golden_test.go`
-  - Line 66: cyclomatic complexity 38 for function TestGoldenProfilesByteStable
 - `cmd/suite/cmd_generate.go`
   - Line 84: cyclomatic complexity 28 for function cmdGenerate
+- `internal/contract/manifest.go`
+  - Line 137: cyclomatic complexity 26 for function validateManifest
 - `cmd/suite/cmd_gen.go`
   - Line 219: cyclomatic complexity 18 for function reqOptionsToComposegen
-- `e2e/audit_test.go`
-  - Line 17: cyclomatic complexity 16 for function TestHeraldAuditLog
+- `cmd/suite/cmd_validate.go`
+  - Line 24: cyclomatic complexity 34 for function cmdValidate
+- `internal/composegen/totp_compatibility_test.go`
+  - Line 11: cyclomatic complexity 25 for function TestGeneratedTotpUsesHeraldProxy
+- `internal/composegen/security.go`
+  - Line 57: cyclomatic complexity 23 for function applyNetworkSegmentation
 - `internal/composegen/composegen.go`
   - Line 1317: cyclomatic complexity 60 for function generateOneImpl
   - Line 698: cyclomatic complexity 59 for function applyOptions
@@ -59,10 +45,23 @@
 - `internal/policy/validate.go`
   - Line 94: cyclomatic complexity 53 for function Validate
   - Line 267: cyclomatic complexity 20 for function validateCrossServiceAuth
+- `cmd/suite/profile_golden_test.go`
+  - Line 66: cyclomatic complexity 38 for function TestGoldenProfilesByteStable
 - `cmd/suite/page_config.go`
   - Line 13: cyclomatic complexity 29 for function validatePageI18N
+- `cmd/suite/manifest.go`
+  - Line 61: cyclomatic complexity 20 for function applyManifestToPage
+- `cmd/suite/web_ui_test.go`
+  - Line 13: cyclomatic complexity 19 for function TestWebUIImageDefaultsComeFromManifest
+- `cmd/suite/cmd_serve.go`
+  - Line 1003: cyclomatic complexity 49 for function cmdServe
+  - Line 346: cyclomatic complexity 35 for function loadPageData
+  - Line 532: cyclomatic complexity 32 for function handleWizardStepPost
+  - Line 728: cyclomatic complexity 23 for function handleGeneratePost
 - `internal/policy/apply.go`
   - Line 120: cyclomatic complexity 27 for function Apply
+- `e2e/audit_test.go`
+  - Line 17: cyclomatic complexity 16 for function TestHeraldAuditLog
 
 ---
 
