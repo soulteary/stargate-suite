@@ -198,26 +198,32 @@ func suggestScene(services []string, envVars map[string]string) string {
 	hasStargate := set["stargate"]
 	hasWarden := set["warden"]
 	hasHerald := set["herald"]
-	if hasStargate && hasWarden && hasHerald {
-		hasPluginSignals := envBool(envVars, "HERALD_TOTP_ENABLED") ||
-			strings.TrimSpace(envVars["HERALD_SMTP_API_URL"]) != "" ||
-			strings.TrimSpace(envVars["HERALD_DINGTALK_API_URL"]) != "" ||
-			strings.TrimSpace(envVars["SMS_PROVIDER"]) != ""
-		if hasPluginSignals {
+	if !hasStargate {
+		return ""
+	}
+	if hasHerald {
+		if !hasWarden {
+			return ""
+		}
+		if hasHeraldPlugins(envVars) {
 			return "s5-gate-warden-herald-plugins"
 		}
 		return "s4-gate-warden-herald"
 	}
-	if hasStargate && hasWarden && !hasHerald {
+	if hasWarden {
 		return "s3-gate-warden"
 	}
-	if hasStargate && !hasWarden && !hasHerald {
-		if envBool(envVars, "SESSION_STORAGE_ENABLED") {
-			return "s2-solo-gate-session-redis"
-		}
-		return "s1-solo-gate"
+	if envBool(envVars, "SESSION_STORAGE_ENABLED") {
+		return "s2-solo-gate-session-redis"
 	}
-	return ""
+	return "s1-solo-gate"
+}
+
+func hasHeraldPlugins(envVars map[string]string) bool {
+	return envBool(envVars, "HERALD_TOTP_ENABLED") ||
+		strings.TrimSpace(envVars["HERALD_SMTP_API_URL"]) != "" ||
+		strings.TrimSpace(envVars["HERALD_DINGTALK_API_URL"]) != "" ||
+		strings.TrimSpace(envVars["SMS_PROVIDER"]) != ""
 }
 
 func handleApply(w http.ResponseWriter, r *http.Request) {
