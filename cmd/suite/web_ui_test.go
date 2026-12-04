@@ -10,6 +10,33 @@ import (
 	"testing"
 )
 
+func TestSuggestSceneServiceCombinations(t *testing.T) {
+	allServices := []string{"herald", "stargate", "warden"}
+	for _, test := range []struct {
+		name     string
+		services []string
+		env      map[string]string
+		want     string
+	}{
+		{name: "without stargate", services: []string{"warden", "herald"}},
+		{name: "herald without warden", services: []string{"stargate", "herald"}},
+		{name: "stargate only", services: []string{"stargate"}, want: "s1-solo-gate"},
+		{name: "stargate with session storage", services: []string{"stargate"}, env: map[string]string{"SESSION_STORAGE_ENABLED": " yes "}, want: "s2-solo-gate-session-redis"},
+		{name: "stargate with warden", services: []string{"stargate", "warden"}, want: "s3-gate-warden"},
+		{name: "herald with an empty plugin setting", services: allServices, env: map[string]string{"HERALD_SMTP_API_URL": " "}, want: "s4-gate-warden-herald"},
+		{name: "herald with TOTP", services: allServices, env: map[string]string{"HERALD_TOTP_ENABLED": "1"}, want: "s5-gate-warden-herald-plugins"},
+		{name: "herald with SMTP", services: allServices, env: map[string]string{"HERALD_SMTP_API_URL": "https://smtp.example"}, want: "s5-gate-warden-herald-plugins"},
+		{name: "herald with DingTalk", services: allServices, env: map[string]string{"HERALD_DINGTALK_API_URL": "https://dingtalk.example"}, want: "s5-gate-warden-herald-plugins"},
+		{name: "herald with SMS", services: allServices, env: map[string]string{"SMS_PROVIDER": "example"}, want: "s5-gate-warden-herald-plugins"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			if got := suggestScene(test.services, test.env); got != test.want {
+				t.Errorf("suggestScene(%v, %v) = %q, want %q", test.services, test.env, got, test.want)
+			}
+		})
+	}
+}
+
 func TestWebUIImageDefaultsComeFromManifest(t *testing.T) {
 	resetConfigDir(t)
 	configDirOverride = ""
