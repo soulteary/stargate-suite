@@ -72,31 +72,38 @@ func applyNetworkSegmentation(out map[string]interface{}, opts *Options) {
 		if svc == nil {
 			continue
 		}
-		// Detect whether the service currently sits on the edge/Traefik network
-		// so we keep external ingress after replacing the flat network.
-		onEdge := false
-		if nl, ok := svc["networks"].([]interface{}); ok {
-			for _, v := range nl {
-				if str, _ := v.(string); str == edge || str == "traefik" {
-					onEdge = true
-				}
+		svc["networks"] = segmentedServiceNetworks(name, edge, svc["networks"])
+	}
+	out["networks"] = segmentedNetworkDefinitions(out["networks"], svcs)
+}
+
+func segmentedServiceNetworks(name, edge string, existingNetworks interface{}) []interface{} {
+	// Detect whether the service currently sits on the edge/Traefik network
+	// so we keep external ingress after replacing the flat network.
+	onEdge := false
+	if nl, ok := existingNetworks.([]interface{}); ok {
+		for _, v := range nl {
+			if str, _ := v.(string); str == edge || str == "traefik" {
+				onEdge = true
 			}
 		}
-		var nets []interface{}
-		if onEdge {
-			nets = append(nets, edge)
-		}
-		for _, n := range serviceNetworks[name] {
-			nets = append(nets, n)
-		}
-		if len(nets) == 0 {
-			// Fallback: a service with no mapping keeps auth-internal so it is
-			// not orphaned (should not happen for known services).
-			nets = append(nets, authInternalNet)
-		}
-		svc["networks"] = nets
 	}
+	var nets []interface{}
+	if onEdge {
+		nets = append(nets, edge)
+	}
+	for _, n := range serviceNetworks[name] {
+		nets = append(nets, n)
+	}
+	if len(nets) == 0 {
+		// Fallback: a service with no mapping keeps auth-internal so it is
+		// not orphaned (should not happen for known services).
+		nets = append(nets, authInternalNet)
+	}
+	return nets
+}
 
+func segmentedNetworkDefinitions(existingNetworks interface{}, svcs map[string]interface{}) map[string]interface{} {
 	// Rebuild the top-level networks map: keep whatever edge/external network
 	// the caller declared, then add the segmented internal bridges in use. If
 	// the flat the-gate-network was declared external (split modes join a
@@ -104,7 +111,7 @@ func applyNetworkSegmentation(out map[string]interface{}, opts *Options) {
 	// too so separately-launched compose files share them.
 	external := false
 	newNets := make(map[string]interface{})
-	if existing, ok := out["networks"].(map[string]interface{}); ok {
+	if existing, ok := existingNetworks.(map[string]interface{}); ok {
 		for k, v := range existing {
 			if k == "the-gate-network" {
 				if m, ok := v.(map[string]interface{}); ok {
@@ -129,7 +136,7 @@ func applyNetworkSegmentation(out map[string]interface{}, opts *Options) {
 			}
 		}
 	}
-	out["networks"] = newNets
+	return newNets
 }
 
 // applyLeastPrivilege adds least-privilege container hardening to applicable
