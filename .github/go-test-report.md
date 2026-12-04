@@ -4,11 +4,11 @@
 
 | Metric | Value |
 | --- | --- |
-| Total | 123 |
-| Passed | 121 |
+| Total | 124 |
+| Passed | 122 |
 | Failed | 0 |
 | Skipped | 2 |
-| Coverage | 47.93% |
+| Coverage | 48.70% |
 | Threshold | 30.00% |
 
 ### Packages
@@ -17,7 +17,7 @@
 | --- | --- | --- | --- | --- |
 | . | pass | 3 | 0 | 100.00% |
 | cmd/lock-images | pass | 3 | 0 | 15.38% |
-| cmd/suite | pass | 52 | 0 | 39.97% |
+| cmd/suite | pass | 53 | 0 | 41.41% |
 | internal/composegen | pass | 10 | 0 | 43.91% |
 | internal/contract | pass | 20 | 0 | 76.13% |
 | internal/doctor | pass | 7 | 0 | 71.79% |
