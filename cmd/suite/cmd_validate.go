@@ -64,7 +64,22 @@ func cmdValidate() error {
 		return fmt.Errorf("component lock: %w", err)
 	}
 
-	// 一致性：canonical compose 与 env-meta
+	if err := validateCanonicalEnvMeta(); err != nil {
+		return err
+	}
+	if err := validateScenarioOptions(); err != nil {
+		return err
+	}
+
+	if *profileName != "" {
+		return validateSelectedProfile(*profileName, *strict, *jsonOut, sets)
+	}
+
+	fmt.Println("config OK")
+	return nil
+}
+
+func validateCanonicalEnvMeta() error {
 	meta, err := composegen.LoadEnvMetaFS(assetFS(), "config/env-meta.yaml")
 	if err != nil {
 		return fmt.Errorf("env-meta: %w", err)
@@ -89,7 +104,10 @@ func cmdValidate() error {
 		}
 	}
 
-	// 一致性：scenarios.json options 键集合
+	return nil
+}
+
+func validateScenarioOptions() error {
 	b, err := readAsset("config/scenarios.json")
 	if err != nil {
 		return fmt.Errorf("scenarios: %w", err)
@@ -112,48 +130,45 @@ func cmdValidate() error {
 		}
 	}
 
-	// 部署 Profile 策略校验（可选）：与 CLI generate、Web UI 共用同一 policy 模型。
-	// test/production 为 strict，违规即为硬错误；production 不可被 --strict=false 绕过。
-	if *profileName != "" {
-		prof, err := resolveProfile(*profileName)
-		if err != nil {
-			return err
-		}
-		findings := validateForProfile(prof, nil, collectUserEnv(sets))
-		if *jsonOut {
-			type jsonFinding struct {
-				Code    string `json:"code"`
-				Field   string `json:"field"`
-				Profile string `json:"profile"`
-				Message string `json:"message"`
-				IsError bool   `json:"is_error"`
-			}
-			out := make([]jsonFinding, 0, len(findings))
-			for _, f := range findings {
-				out = append(out, jsonFinding{Code: f.Code, Field: f.Field, Profile: f.Profile, Message: f.Message, IsError: f.IsError})
-			}
-			b, _ := json.MarshalIndent(out, "", "  ")
-			fmt.Println(string(b))
-		} else {
-			for _, f := range findings {
-				fmt.Fprintln(os.Stderr, "  "+f.String())
-			}
-		}
-		// production 始终 strict；显式 --strict 亦提升为严格。
-		hardFail := policy.HasErrors(findings)
-		if hardFail {
-			return fmt.Errorf("profile %q validation failed: %d policy violation(s)", prof.Name, countErrors(findings))
-		}
-		if *strict && len(findings) > 0 {
-			return fmt.Errorf("profile %q validation produced %d finding(s) under --strict", prof.Name, len(findings))
-		}
-		if !*jsonOut {
-			fmt.Printf("profile %q OK\n", prof.Name)
-		}
-		return nil
-	}
+	return nil
+}
 
-	fmt.Println("config OK")
+func validateSelectedProfile(name string, strict, jsonOut bool, sets []string) error {
+	prof, err := resolveProfile(name)
+	if err != nil {
+		return err
+	}
+	findings := validateForProfile(prof, nil, collectUserEnv(sets))
+	if jsonOut {
+		type jsonFinding struct {
+			Code    string `json:"code"`
+			Field   string `json:"field"`
+			Profile string `json:"profile"`
+			Message string `json:"message"`
+			IsError bool   `json:"is_error"`
+		}
+		out := make([]jsonFinding, 0, len(findings))
+		for _, f := range findings {
+			out = append(out, jsonFinding{Code: f.Code, Field: f.Field, Profile: f.Profile, Message: f.Message, IsError: f.IsError})
+		}
+		b, _ := json.MarshalIndent(out, "", "  ")
+		fmt.Println(string(b))
+	} else {
+		for _, f := range findings {
+			fmt.Fprintln(os.Stderr, "  "+f.String())
+		}
+	}
+	// production 始终 strict；显式 --strict 亦提升为严格。
+	hardFail := policy.HasErrors(findings)
+	if hardFail {
+		return fmt.Errorf("profile %q validation failed: %d policy violation(s)", prof.Name, countErrors(findings))
+	}
+	if strict && len(findings) > 0 {
+		return fmt.Errorf("profile %q validation produced %d finding(s) under --strict", prof.Name, len(findings))
+	}
+	if !jsonOut {
+		fmt.Printf("profile %q OK\n", prof.Name)
+	}
 	return nil
 }
 
