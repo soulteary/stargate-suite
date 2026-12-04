@@ -7,9 +7,9 @@
     "skipped": 2
   },
   "coverage": {
-    "covered_statements": 1590,
-    "total_statements": 3265,
-    "percentage": 48.7,
+    "covered_statements": 1595,
+    "total_statements": 3274,
+    "percentage": 48.72,
     "threshold": 30
   },
   "packages": [
@@ -32,14 +32,14 @@
       "status": "pass",
       "tests": 53,
       "failed": 0,
-      "coverage": 41.41
+      "coverage": 41.53
     },
     {
       "name": "internal/composegen",
       "status": "pass",
       "tests": 10,
       "failed": 0,
-      "coverage": 43.91
+      "coverage": 43.81
     },
     {
       "name": "internal/contract",
