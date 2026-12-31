@@ -188,6 +188,7 @@ jobs:
           file: ./Dockerfile
           push: false
           load: true
+          no-cache-filters: runtime
           tags: stargate-suite:test
           build-args: |
             VERSION=${{ steps.version.outputs.version }}

@@ -1,5 +1,5 @@
 # Build stage
-FROM golang:1.27.5-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868 AS builder
+FROM golang:1.27.5-alpine3.25@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS builder
 RUN apk add --no-cache git
 WORKDIR /app
 ENV CGO_ENABLED=0 GOOS=linux
@@ -19,7 +19,7 @@ RUN BUILD_DATE=${BUILD_DATE:-$(date +%FT%T%z)} && \
       -o stargate-suite ./cmd/suite
 
 # Runtime stage
-FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS runtime
 # curl is used by the container HEALTHCHECK and by compose-level health probes.
 # Upgrade the base packages before installing runtime dependencies so a cached
 # Alpine point-release layer cannot retain security fixes published after it.

@@ -198,6 +198,7 @@ jobs:
           file: ./Dockerfile
           push: false
           load: true
+          no-cache-filters: runtime
           tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:scan-amd64
           platforms: linux/amd64
           build-args: |
@@ -224,6 +225,7 @@ jobs:
           file: ./Dockerfile
           push: false
           load: true
+          no-cache-filters: runtime
           tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:scan-arm64
           platforms: linux/arm64
           build-args: |
