@@ -2,37 +2,37 @@ schemaVersion: 1
 images:
     herald:
         image: ghcr.io/soulteary/herald
-        version: 1.9.0
-        digest: sha256:adc6b044433bea989a69ee422cc4e38d67a2d19cc2512fc70aeac1d284c8eafd
+        version: 1.9.5
+        digest: sha256:c40f8d1e695be75c63167718148b178e40136793a7d1d754d6d067651e3cb522
     herald-dingtalk:
         image: ghcr.io/soulteary/herald-dingtalk
-        version: 1.2.8
-        digest: sha256:b153ea584c2c10b2b8756bcf4f81bc327bfd1287e28b7ec3ca7dd0054356f7f0
+        version: 1.2.13
+        digest: sha256:1170f0ef504c446a605d675472df080f863d58898ae593c3a6e735fcf2e92579
     herald-smtp:
         image: ghcr.io/soulteary/herald-smtp
-        version: 1.2.9
-        digest: sha256:407155d868a88ee0a3827f9f21b13ccccf0555afdc4d2f177d7cd93045b39ad0
+        version: 1.2.14
+        digest: sha256:3b13af0308e2501990f4f2f6f442d1f7eb85cefe0e85e34330368f0134bdcc20
     herald-totp:
         image: ghcr.io/soulteary/herald-totp
-        version: 2.0.4
-        digest: sha256:01605e742a57227eeae4108c4fca375c78731689c9cead2123561971c94c8f3e
+        version: 2.0.9
+        digest: sha256:0ae7dcc670e33b3a3efee039f05496b995c311cf7c35a28162e904620991ec2d
     owlmail:
         image: ghcr.io/soulteary/owlmail
-        version: 0.15.0
-        digest: sha256:991c52bc090d88e79863d5912a1464215804f272614fd1f8d793117b21f41d53
+        version: 0.17.1
+        digest: sha256:d7e3f22c0ac747a9b8d702c27e62ab89d6482d62ae167947f1de86e7e3d4e677
     protected:
         image: ghcr.io/traefik/whoami
         version: v1.12.0
         digest: sha256:c4717a8d1f0134a7444e24f881160e033991f23027c6c5a9a3f8fd22e70d1d44
     redis:
         image: redis
-        version: 8.10.2-alpine
-        digest: sha256:9f8d2d789b9a1d1e3f283f979aa9cbf393373806472e1ccd460e2f9c869b833b
+        version: 8.12.2-alpine
+        digest: sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
     stargate:
         image: ghcr.io/soulteary/stargate
-        version: 1.8.0
-        digest: sha256:ed77fab2dc3666da3a41321feaff4d999d57e745ccf5236ade9c067125dc5b7c
+        version: 1.8.6
+        digest: sha256:790c8de241f573ab4e0d509f527b05c77e27dfd5bee6b7c269a02ba16e4e32b9
     warden:
         image: ghcr.io/soulteary/warden
-        version: 1.9.1
-        digest: sha256:49773116869a8568dc58f1f68a31527738de56efea29dca8d7efb70531150453
+        version: 1.9.6
+        digest: sha256:d301fd4dca561a339f4aa11f5040790d594bbe754a5337cd631ee150437c46b9

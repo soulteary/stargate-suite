@@ -21,7 +21,7 @@ permissions:
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
-  GOVULNCHECK_VERSION: v1.10.0
+  GOVULNCHECK_VERSION: v1.11.0
 
 jobs:
   release:
@@ -210,7 +210,7 @@ jobs:
       - name: Trivy amd64 image scan
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          version: v0.76.2
+          version: v0.77.0
           image-ref: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:scan-amd64
           format: table
           exit-code: '1'
@@ -236,7 +236,7 @@ jobs:
       - name: Trivy arm64 image scan
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          version: v0.76.2
+          version: v0.77.0
           image-ref: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:scan-arm64
           format: table
           exit-code: '1'
@@ -292,7 +292,7 @@ jobs:
             dist/checksums.txt
 
       - name: Create Release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           tag_name: ${{ steps.version.outputs.tag }}
           files: |

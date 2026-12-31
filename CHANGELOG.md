@@ -10,10 +10,13 @@ for the exact image tags shipped in each release.
 
 ## [Unreleased]
 
+## [0.10.5] - 2027-01-01
+
 ### Changed
 
-- Pin Herald DingTalk, SMTP and TOTP providers to v1.2.6 and OwlMail to v0.13.0, with refreshed immutable registry digests and matching generated Compose/environment defaults.
-- Document provider patch compatibility and the OwlMail durable Relay upgrade/backup/rollback boundaries. Core Stargate, Warden and Herald versions remain unchanged.
+- Refresh the immutable component lock and generated defaults for Stargate 1.8.6, Warden 1.9.6 and Herald 1.9.5.
+- Pin TOTP 2.0.9, DingTalk 1.2.13, SMTP 1.2.14, OwlMail 0.17.1 and Redis 8.12.2. See [downstream upgrade notes](docs/downstream-upgrades.md) before upgrading a persistent installation.
+- Build with Go 1.27.5 and update Go modules and CI actions.
 
 ## [0.10.4] - 2026-10-22
 

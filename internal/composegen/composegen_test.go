@@ -15,7 +15,7 @@ func TestInjectOwlmailUsesVersionedImageVariable(t *testing.T) {
 		t.Fatal("owlmail service was not injected")
 	}
 	image, _ := owlmail["image"].(string)
-	if image != "${OWLMAIL_IMAGE:-ghcr.io/soulteary/owlmail:0.15.0}" {
+	if image != "${OWLMAIL_IMAGE:-ghcr.io/soulteary/owlmail:0.17.1}" {
 		t.Fatalf("owlmail image = %q", image)
 	}
 	if strings.Contains(image, ":latest") {

@@ -543,21 +543,21 @@ func DefaultEnvBody(meta *EnvMeta) string {
 const defaultEnvBodyBuiltin = `# Container Image Version Configuration
 
 # Herald Service Image
-HERALD_IMAGE=ghcr.io/soulteary/herald:1.9.0
+HERALD_IMAGE=ghcr.io/soulteary/herald:1.9.5
 
 # Warden Service Image
-WARDEN_IMAGE=ghcr.io/soulteary/warden:1.9.1
+WARDEN_IMAGE=ghcr.io/soulteary/warden:1.9.6
 
 # Stargate Service Image
-STARGATE_IMAGE=ghcr.io/soulteary/stargate:1.8.0
+STARGATE_IMAGE=ghcr.io/soulteary/stargate:1.8.6
 
 # OwlMail test inbox image
-OWLMAIL_IMAGE=ghcr.io/soulteary/owlmail:0.15.0
+OWLMAIL_IMAGE=ghcr.io/soulteary/owlmail:0.17.1
 
 # Redis Image Version
-HERALD_REDIS_IMAGE=redis:8.10.2-alpine
-WARDEN_REDIS_IMAGE=redis:8.10.2-alpine
-STARGATE_REDIS_IMAGE=redis:8.10.2-alpine
+HERALD_REDIS_IMAGE=redis:8.12.2-alpine
+WARDEN_REDIS_IMAGE=redis:8.12.2-alpine
+STARGATE_REDIS_IMAGE=redis:8.12.2-alpine
 
 # Herald Redis connection (Herald uses REDIS_ADDR; HERALD_REDIS_URL is spec suggestion, not yet used)
 HERALD_REDIS_ADDR=herald-redis:6379
@@ -599,7 +599,7 @@ WARDEN_REDIS_PASSWORD=
 # HERALD_HMAC_KEYS=
 
 # DingTalk channel (optional): Herald calls herald-dingtalk via HTTP for verification code push
-# HERALD_DINGTALK_IMAGE=ghcr.io/soulteary/herald-dingtalk:1.2.8
+# HERALD_DINGTALK_IMAGE=ghcr.io/soulteary/herald-dingtalk:1.2.13
 # HERALD_DINGTALK_API_URL=http://herald-dingtalk:8083
 # HERALD_DINGTALK_API_KEY=
 # DINGTALK_APP_KEY=
@@ -608,7 +608,7 @@ WARDEN_REDIS_PASSWORD=
 # DINGTALK_LOOKUP_MODE=none
 
 # Email channel (optional): Herald calls herald-smtp via HTTP for email verification codes
-# HERALD_SMTP_IMAGE=ghcr.io/soulteary/herald-smtp:1.2.9
+# HERALD_SMTP_IMAGE=ghcr.io/soulteary/herald-smtp:1.2.14
 # HERALD_SMTP_API_URL=http://herald-smtp:8085
 # HERALD_SMTP_API_KEY=
 # SMTP_HOST=
@@ -623,7 +623,7 @@ WARDEN_REDIS_PASSWORD=
 # HERALD_TOTP_ENABLED=false
 # HERALD_TOTP_BASE_URL=http://herald-totp:8084
 # HERALD_TOTP_API_KEY=
-# HERALD_TOTP_IMAGE=ghcr.io/soulteary/herald-totp:2.0.4
+# HERALD_TOTP_IMAGE=ghcr.io/soulteary/herald-totp:2.0.9
 # HERALD_TOTP_ENCRYPTION_KEY=   # 32-byte AES-256 key, required when herald-totp runs
 # HERALD_TOTP_PORT=:8084
 # HERALD_TOTP_REDIS_ADDR=herald-redis:6379
@@ -1046,7 +1046,7 @@ func injectOwlmailService(svcs map[string]interface{}, opts *Options) {
 		webPort = p
 	}
 	owlmail := map[string]interface{}{
-		"image":          "${OWLMAIL_IMAGE:-ghcr.io/soulteary/owlmail:0.15.0}",
+		"image":          "${OWLMAIL_IMAGE:-ghcr.io/soulteary/owlmail:0.17.1}",
 		"container_name": prefix + "owlmail",
 		"ports":          []interface{}{"1025:1025", webPort + ":1080"},
 		"environment": []interface{}{
@@ -1081,7 +1081,7 @@ func injectStargateRedisService(out map[string]interface{}, opts *Options) {
 	if prefix == "" {
 		prefix = "the-gate-"
 	}
-	redisImage := "${STARGATE_REDIS_IMAGE:-redis:8.10.2-alpine}"
+	redisImage := "${STARGATE_REDIS_IMAGE:-redis:8.12.2-alpine}"
 	stargateRedis := map[string]interface{}{
 		"image":          redisImage,
 		"container_name": prefix + "stargate-redis",
@@ -1569,7 +1569,7 @@ func Generate(full map[string]interface{}, modes []string, envOverride string, o
 	}
 	if opts != nil && opts.IncludeSmtp && opts.UseOwlmailForSmtp {
 		if _, ok := vars["OWLMAIL_IMAGE"]; !ok {
-			vars["OWLMAIL_IMAGE"] = "ghcr.io/soulteary/owlmail:0.15.0"
+			vars["OWLMAIL_IMAGE"] = "ghcr.io/soulteary/owlmail:0.17.1"
 		}
 		vars["SMTP_HOST"] = "owlmail"
 		vars["SMTP_PORT"] = "1025"

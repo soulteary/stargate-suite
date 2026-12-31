@@ -24,7 +24,7 @@ import (
 //     listener (only the dedicated loopback listener serves it).
 //
 // The endpoint/contract details are cross-verified against upstream stable
-// tags (Stargate v1.8.0, Warden v1.9.1, Herald v1.9.0):
+// tags (Stargate v1.8.6, Warden v1.9.6, Herald v1.9.5):
 //   - Stargate: /healthz = SimpleFiberHandler (no deps), /readyz = aggregator.
 //   - Herald:   /livez = no deps, /readyz = Redis ping (503 when down),
 //               /v1/test/code only on the dedicated test listener.
